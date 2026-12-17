@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- OG kartı və loqo şəkilləri üçün şablon. tools/cards.mjs bunu ?k=... ilə headless Chrome-da çəkir. -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(../site/assets/playfair-display-latin-wght-normal-BOwq7MWX.woff2) format('woff2');font-weight:400 900}
+@font-face{font-family:P;src:url(../site/assets/playfair-display-latin-ext-wght-normal-CT1r92Rl.woff2) format('woff2');font-weight:400 900;unicode-range:U+0100-02AF,U+0259,U+018F,U+011E-011F,U+0130-0131,U+015E-015F}
+@font-face{font-family:P;font-style:italic;src:url(../site/assets/playfair-display-latin-wght-italic-DmbndNpe.woff2) format('woff2');font-weight:400 900}
+@font-face{font-family:P;font-style:italic;src:url(../site/assets/playfair-display-latin-ext-wght-italic-ze_cPdSg.woff2) format('woff2');font-weight:400 900;unicode-range:U+0100-02AF,U+0259,U+018F,U+011E-011F,U+0130-0131,U+015E-015F}
+@font-face{font-family:I;src:url(../site/assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2) format('woff2');font-weight:100 900}
+*{margin:0;box-sizing:border-box}
+body{background:#0E0D0C;overflow:hidden}
+.og{width:1200px;height:630px;display:grid;grid-template-columns:690px 510px;background:#0E0D0C;color:#F3EEE6}
+.og .l{padding:58px 70px;display:flex;flex-direction:column;justify-content:space-between}
+.og .logo{width:170px;color:#C9A456}
+.og .eb{font:500 15px/1 I,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#B9AE9C;display:flex;gap:16px;align-items:center;margin-bottom:22px}
+.og .eb:before{content:"";width:34px;height:1px;background:#C9A456}
+.og h1{font:400 70px/1.05 P,serif;letter-spacing:-.01em}
+.og h1 i{display:block;color:#D9B86A}
+.og .r{background-size:cover;background-position:center 30%;position:relative}
+.og .r:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0E0D0C 0,rgba(14,13,12,0) 28%)}
+.logo-full{width:1254px;height:1254px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#FFFDF8,#F1E9DA);display:grid;place-items:center;color:#B8913F}
+.logo-full svg{width:78%}
+.icon{width:512px;height:512px;background:#0E0D0C;display:grid;place-items:center;color:#C9A456}
+.icon svg{width:74%}
+</style></head><body>
+<div id="out"></div>
+<script src="_logo.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const svg = (vb) => window.LOGO.replace(/viewBox="[^"]*"/, `viewBox="${vb}"`);
+const k = q.get('k');
+const out = document.getElementById('out');
+if (k === 'logo-full') out.innerHTML = `<div class="logo-full">${svg('47 255 1162 740')}</div>`;
+else if (k === 'icon') out.innerHTML = `<div class="icon">${svg('395 249 464 467')}</div>`;
+else out.innerHTML = `<div class="og"><div class="l"><div class="logo">${svg('47 255 1162 740')}</div>
+  <div><div class="eb">${q.get('eb')}</div><h1>${q.get('t1')}<i>${q.get('t2')}</i></h1></div></div>
+  <div class="r" style="background-image:url(../site/media/img/${q.get('img')}-1400.webp)"></div></div>`;
+document.fonts.ready.then(() => document.title = 'ready');
+</script></body></html>

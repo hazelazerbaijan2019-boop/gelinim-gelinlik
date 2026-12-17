@@ -1,0 +1,8 @@
+name = "voguecollection-baku"
+compatibility_date = "2026-10-01"
+account_id = "98d857b27d214736121b6133bf3bda61"
+workers_dev = true
+
+[assets]
+directory = "./site"
+not_found_handling = "404-page"

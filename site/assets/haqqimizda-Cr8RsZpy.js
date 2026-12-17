@@ -1,0 +1,1 @@
+import{s as e,t}from"./app-BpYE1W3l.js";/* empty css              */var n=document.querySelector(`[data-film]`);n.innerHTML=e(n.dataset.film),t();

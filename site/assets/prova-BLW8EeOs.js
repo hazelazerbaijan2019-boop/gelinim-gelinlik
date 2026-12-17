@@ -1,0 +1,1 @@
+import{a as e,c as t,t as n}from"./app-BpYE1W3l.js";/* empty css              */n();var r=new URLSearchParams(location.search).get(`m`)||void 0;e(document.querySelector(`[data-booking-inline]`),{model:r}),document.querySelector(`[data-img]`).outerHTML=t(`b37`,{ratio:`4 / 5`,cls:`bp-img`,sizes:`45vw`,alt:``});

@@ -1,0 +1,1 @@
+import{T as e,V as t,t as n,z as r}from"./app-BpYE1W3l.js";/* empty css              */import{n as i}from"./seo-B-Y9YScW.js";n();var a=document.querySelector(`[data-addr]`),o=()=>a.textContent=r(e.address);o(),t(o),document.querySelector(`#ld-store`).textContent=JSON.stringify(i());

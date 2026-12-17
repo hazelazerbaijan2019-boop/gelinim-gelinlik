@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /secimlerim/
+
+Sitemap: https://gelinim-gelinlik.pages.dev/sitemap.xml
