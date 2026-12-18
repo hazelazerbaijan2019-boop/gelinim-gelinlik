@@ -69,7 +69,7 @@ VID = {
     'story-4': ('DeL_204tURv', 0, 14), 'story-5': ('DexA_xYs2x8', 0, 18), 'story-6': ('DgNY8kTM0qi', 0, 18),
     'story-7': ('Dezu_WmxtDY', 0, 18),
 }
-POSTER_AT = {'mekan': '28'}  # mekan: salonun vitrini
+POSTER_AT = {'mekan': '14'}  # mekan: salonun vitrini
 
 
 def run(*a):
@@ -159,10 +159,13 @@ for key, (vid, start, dur) in VID.items():
     dst = SITE / 'media' / 'video' / f'{key}.mp4'
     # tam ekran videolar 1080p, story kartları 720p; bitreyt tavanı səhifəni yüngül saxlayır
     W, H, cap = (1080, 1920, '4M') if key in ('hero', 'showroom') else (720, 1280, '2500k')
+    speed, audio = '', ['-c:a', 'aac', '-b:a', '96k']
+    if key == 'mekan':  # ən çox 380px enində kart: 540p bəs edir; yol 2x sürətlə, səssiz (~2 MB)
+        W, H, cap, speed, audio = 540, 960, '1200k', 'setpts=0.5*PTS,', ['-an']
     run('ffmpeg', '-v', 'error', '-y', '-ss', str(start), '-t', str(dur), '-i', str(src_file(vid)),
-        '-vf', f'scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps=30',
+        '-vf', f'{speed}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps=30',
         '-c:v', 'libx264', '-profile:v', 'high', '-crf', '23', '-maxrate', cap, '-bufsize', '8M', '-preset', 'slow', '-pix_fmt', 'yuv420p',
-        '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', str(dst))
+        *audio, '-movflags', '+faststart', str(dst))
     poster = SITE / 'media' / 'video' / f'{key}.webp'
     run('ffmpeg', '-v', 'error', '-y', '-ss', POSTER_AT.get(key, '0.5'), '-i', str(dst), '-frames:v', '1', '-quality', '86', str(poster))
     m = re.search(r'%s:\{src:`/media/video/%s\.mp4`,poster:`[^`]*`,blur:`([^`]+)`,kb:(\d+)\}' % (re.escape(key) if '-' not in key else f'"{key}"', key), app)
