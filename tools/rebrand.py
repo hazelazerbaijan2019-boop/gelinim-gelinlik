@@ -59,7 +59,7 @@ PAIRS = [
     ('Закрытый атлас, длинные рукава и соборный шлейф. Одна чистая линия.', 'Высокий ворот с золотой вышивкой, длинные рукава и пышная юбка. Для хны или помолвки.'),
     # --- hekayə başlıqları
     ('{id:`story-1`,t:{az:`Butikdən toya`,en:`From our boutique to the wedding`,ru:`Из бутика — на свадьбу`}}',
-     '{id:`story-1`,t:{az:`Metrodan salona`,en:`From the metro to our salon`,ru:`От метро до салона`}}'),
+     '{id:`story-1`,t:{az:`Salonda yeni model`,en:`New in the salon`,ru:`Новинка в салоне`}}'),
     ('{id:`story-6`,t:{az:`Sərgidə prova`,en:`A fitting at the expo`,ru:`Примерка на выставке`}}',
      '{id:`story-6`,t:{az:`Salonda prova`,en:`A fitting in our salon`,ru:`Примерка в салоне`}}'),
     # --- haqqımızda: kirayə salonu

@@ -65,11 +65,11 @@ IMG = {
 # id: (video, başlanğıc, müddət)
 VID = {
     'hero': ('DfAXYikMW3E', 0, 9), 'showroom': ('DgIQUFmiCdR', 0, 12),
-    'story-1': ('DahcJcgMQn5', 0, 30), 'story-2': ('De1EnfOo_Er', 0, 16), 'story-3': ('De1P7FBoCBK', 0, 22),
+    'story-1': ('DfyxvQKsGkL', 0, 18), 'mekan': ('DahcJcgMQn5', 0, 30), 'story-2': ('De1EnfOo_Er', 0, 16), 'story-3': ('De1P7FBoCBK', 0, 22),
     'story-4': ('DeL_204tURv', 0, 14), 'story-5': ('DexA_xYs2x8', 0, 18), 'story-6': ('DgNY8kTM0qi', 0, 18),
     'story-7': ('Dezu_WmxtDY', 0, 18),
 }
-POSTER_AT = {'story-1': '28'}  # story-1: salonun vitrini
+POSTER_AT = {'mekan': '28'}  # mekan: salonun vitrini
 
 
 def run(*a):
@@ -166,6 +166,8 @@ for key, (vid, start, dur) in VID.items():
     poster = SITE / 'media' / 'video' / f'{key}.webp'
     run('ffmpeg', '-v', 'error', '-y', '-ss', POSTER_AT.get(key, '0.5'), '-i', str(dst), '-frames:v', '1', '-quality', '86', str(poster))
     m = re.search(r'%s:\{src:`/media/video/%s\.mp4`,poster:`[^`]*`,blur:`([^`]+)`,kb:(\d+)\}' % (re.escape(key) if '-' not in key else f'"{key}"', key), app)
+    if key == 'mekan':  # bundle-dan kənar, index.html-də birbaşa src ilə
+        continue
     assert m, f'video manifest tapılmadı: {key}'
     swap[m.group(1)] = blur(poster, 9 / 16)
     kb = dst.stat().st_size // 1024
