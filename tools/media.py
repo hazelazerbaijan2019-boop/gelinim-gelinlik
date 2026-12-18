@@ -163,8 +163,8 @@ for key, (vid, start, dur) in VID.items():
     if key == 'mekan':  # ən çox 380px enində kart: 540p bəs edir; yol 2x sürətlə, səssiz (~2 MB)
         W, H, cap, speed, audio = 540, 960, '1200k', 'setpts=0.5*PTS,', ['-an']
     run('ffmpeg', '-v', 'error', '-y', '-ss', str(start), '-t', str(dur), '-i', str(src_file(vid)),
-        '-vf', f'{speed}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps=30',
-        '-c:v', 'libx264', '-profile:v', 'high', '-crf', '23', '-maxrate', cap, '-bufsize', '8M', '-preset', 'slow', '-pix_fmt', 'yuv420p',
+        '-vf', f'{speed}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},hqdn3d=1.5:1.5:4:4,unsharp=5:5:0.7:5:5:0,fps=30',
+        '-c:v', 'libx264', '-profile:v', 'high', '-crf', '20', '-maxrate', cap, '-bufsize', '8M', '-preset', 'slow', '-pix_fmt', 'yuv420p',
         *audio, '-movflags', '+faststart', str(dst))
     poster = SITE / 'media' / 'video' / f'{key}.webp'
     run('ffmpeg', '-v', 'error', '-y', '-ss', POSTER_AT.get(key, '0.5'), '-i', str(dst), '-frames:v', '1', '-quality', '86', str(poster))
